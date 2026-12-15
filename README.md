@@ -161,7 +161,7 @@ The frame of the run in Status is checked a second way: ROOT's import of the sam
 ## Use
 
 ```bash
-pip install -e '.[test]'        # pulls bdnmc-jax from RobMina/BdNMC (branch gpu-port)
+pip install -e '.[test]'        # pulls bdnmc-jax from RobMina/BdNMC (a pinned commit on gpu-port)
 ```
 
 ```bash
@@ -290,5 +290,6 @@ python -m pytest -q
 They need `bdnmc_jax` (installed, or `BDNMC_JAX_SRC=<BdNMC>/gpu/src`), run on a CPU without DUNE software, and
 include a few 2^16-trial blocks of a real ND-LAr card (under a minute on a laptop).
 
-CI (`.github/workflows/ci.yml`) runs them on every push and pull request and weekly, against the head of the
-port's `gpu-port` branch, and checks that the job script and the container recipe's `%post` parse.
+CI (`.github/workflows/ci.yml`) runs them on every push to main and every pull request against the pinned port
+commit, and weekly or when started by hand (job `port-head`, `workflow_dispatch`) against the head of the port's
+`gpu-port` branch; it also checks that the job script and the container recipe's `%post` parse.
