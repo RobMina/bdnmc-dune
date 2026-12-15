@@ -5,7 +5,7 @@ One AlmaLinux 9 image holds both stages of a job: BdNMC's JAX port (with `bdnmc_
 
 | Recipe | Contents | Status |
 |---|---|---|
-| `bdnmc-dune.def` | AL9 (glibc 2.34); Python 3.12 venv with `jax[cuda12]==0.12.0.1`, numpy, h5py, `bdnmc_jax` (fork `RobMina/BdNMC`, branch `gpu-port`) and `bdnmc_dune` (this checkout); ROOT 6.36.04 (no OpenGL), Geant4 11.4.0 (GDML, data sets), edep-sim 4.4.0 (no event display), built from source | built (2026-11-01) and run end to end on a V100 (top-level README, Status) |
+| `bdnmc-dune.def` | AL9 (glibc 2.34); Python 3.12 venv with `jax[cuda12]==0.12.0.1`, numpy, h5py, `bdnmc_jax` (fork `RobMina/BdNMC`, the commit on `gpu-port` that `pyproject.toml` pins) and `bdnmc_dune` (this checkout); ROOT 6.36.04 (no OpenGL), Geant4 11.4.0 (GDML, data sets), edep-sim 4.4.0 (no event display), built from source | built (2026-11-01) and run end to end on a V100 (top-level README, Status) |
 
 **Environment.** Apptainer applies `%environment` with its own shell interpreter, which cannot parse ROOT's
 `thisroot.sh` (it prints `thisroot.sh:214:13: parameter expansion requires a literal` and stops there). Images
@@ -82,7 +82,7 @@ From: mjkramer/sim2x2:ndlar012
     dnf -y install git python3 python3-pip && dnf clean all
     python3 -m venv /opt/venv
     /opt/venv/bin/pip install --no-cache-dir "jax[cuda12]==0.12.0.1" numpy h5py pytest
-    git clone https://github.com/RobMina/BdNMC.git /opt/BdNMC && git -C /opt/BdNMC checkout gpu-port
+    git clone https://github.com/RobMina/BdNMC.git /opt/BdNMC && git -C /opt/BdNMC checkout 5687425c213ade90413c11edc979e79e19c87acd
     /opt/venv/bin/pip install --no-cache-dir --no-deps /opt/BdNMC/gpu /opt/bdnmc-dune
 ```
 
