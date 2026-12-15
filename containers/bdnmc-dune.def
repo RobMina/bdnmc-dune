@@ -17,7 +17,7 @@ From: almalinux:9
 # containers/README.md for that alternative.
 
 %arguments
-    BDNMC_REF=gpu-port
+    BDNMC_REF=5687425c213ade90413c11edc979e79e19c87acd  # the commit pyproject.toml pins (on gpu-port)
     PYTHON=python3.12
     JAX_VERSION=0.12.0.1
     ROOT_VERSION=6.36.04
